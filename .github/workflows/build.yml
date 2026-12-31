@@ -9,7 +9,6 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - uses: maven-actions/setup-maven@v3
       - run: mvn -B package
       - uses: actions/upload-artifact@v4
         with:
