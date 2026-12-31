@@ -99,9 +99,13 @@ public class ChakraAddonPlugin extends JavaPlugin implements Listener {
 
     @EventHandler
     public void onKill(EntityDeathEvent e) {
-        LivingEntity entity = e.getEntity();
-        Player killer = entity.getKiller();
-        if (killer == null) return;
+    if (!(e.getEntity() instanceof Player victim)) {
+        return;
+    }
+    Player killer = victim.getKiller();
+    if (killer == null || killer.equals(victim)) {
+        return;
+    }
 
         ItemStack hand = killer.getInventory().getItemInMainHand();
         if (!DISCS.contains(hand.getType())) return;
