@@ -1,0 +1,8 @@
+name: SudarshanChakraAddon
+version: 1.0.0
+main: com.ayodhya.chakra.ChakraAddonPlugin
+api-version: "1.21"
+commands:
+  chakra:
+    description: Give or sync Sudarshan Chakra
+    permission: op
